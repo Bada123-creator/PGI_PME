@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header pb-0">
+                    <h4 class="text-center">Connexion</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="username">Nom d'utilisateur</label>
+                            <input type="text" name="username" class="form-control" required>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label for="password">Mot de passe</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-4">
+                            <i class="fas fa-sign-in-alt me-1"></i> Se connecter
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <p>Nouvel employé ? 
+                            <a href="{% url 'signup' %}">Créer un compte</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Modifier le Congé{% else %}Nouveau Congé{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex align-items-center">
+                        <h4>{% if form.instance.pk %}Modifier le Congé{% else %}Nouveau Congé{% endif %}</h4>
+                        <a href="{% url 'conge_list' %}" class="btn btn-outline-secondary btn-sm ms-auto">
+                            <i class="fas fa-arrow-left me-1"></i> Retour à la liste
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ form.employe.id_for_label }}" class="form-label">Employé *</label>
+                                    {{ form.employe }}
+                                    {% if form.employe.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.employe.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ form.type_conge.id_for_label }}" class="form-label">Type de congé</label>
+                                    {{ form.type_conge }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ form.date_debut.id_for_label }}" class="form-label">Date de début *</label>
+                                    {{ form.date_debut }}
+                                    {% if form.date_debut.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.date_debut.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ form.date_fin.id_for_label }}" class="form-label">Date de fin *</label>
+                                    {{ form.date_fin }}
+                                    {% if form.date_fin.errors %}
+                                    <div class="text-danger">
+                                        {% for error in form.date_fin.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="{{ form.statut.id_for_label }}" class="form-label">Statut</label>
+                                    {{ form.statut }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group mb-3">
+                                    <label for="{{ form.motif.id_for_label }}" class="form-label">Motif</label>
+                                    {{ form.motif }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-1"></i>
+                                        {% if form.instance.pk %}Modifier{% else %}Enregistrer{% endif %}
+                                    </button>
+                                    <a href="{% url 'conge_list' %}" class="btn btn-secondary">
+                                        <i class="fas fa-times me-1"></i> Annuler
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateDebutInput = document.getElementById('{{ form.date_debut.id_for_label }}');
+        const dateFinInput = document.getElementById('{{ form.date_fin.id_for_label }}');
+        
+        function calculerDuree() {
+            const dateDebut = new Date(dateDebutInput.value);
+            const dateFin = new Date(dateFinInput.value);
+            
+            if (dateDebut && dateFin && dateFin >= dateDebut) {
+                const diffTime = dateFin - dateDebut;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                // Vous pouvez afficher la durée quelque part si nécessaire
+                console.log('Durée du congé:', diffDays + ' jours');
+            }
+        }
+        
+        dateDebutInput.addEventListener('change', calculerDuree);
+        dateFinInput.addEventListener('change', calculerDuree);
+    });
+</script>
+{% endblock %}
+{% endblock %}

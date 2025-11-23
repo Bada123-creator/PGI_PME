@@ -1,0 +1,447 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Accueil - PGI PME{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- En-tête de bienvenue -->
+            <div class="card bg-gradient-primary mb-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h2 class="text-white mb-1">Bienvenue dans PGI PME</h2>
+                            <p class="text-white text-sm mb-0">Système de gestion intégré pour votre entreprise</p>
+                        </div>
+                        <div class="col-4 text-end">
+                            <i class="fas fa-building fa-3x text-white opacity-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cartes de statistiques -->
+    <div class="row mb-4">
+        <!-- Achats -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Achats</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ achats_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ventes -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Ventes</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ ventes_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-cash-register fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employés -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Employés</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ employes_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clients -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Clients</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ clients_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-tie fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fournisseurs -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-secondary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Fournisseurs</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ fournisseurs_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-truck fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produits -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-dark shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">Produits</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ produits_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-box fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deuxième ligne de statistiques -->
+    <div class="row mb-4">
+        <!-- Catégories -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Catégories</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ categories_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-tags fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Congés en attente -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Congés en attente</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ conges_attente_count }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-alt fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock faible -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Stock faible</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ produits_stock_faible }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clients actifs -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Clients actifs</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ clients_actifs }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fournisseurs actifs -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Fournisseurs actifs</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ fournisseurs_actifs }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-truck-loading fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modules d'accès rapide -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-rocket me-2"></i>Accès rapide aux modules
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Module Achats -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-primary text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <h5 class="card-title">Achats</h5>
+                                    <p class="card-text text-muted">Gestion des commandes et fournisseurs</p>
+                                    <a href="{% url 'achat_list' %}" class="btn btn-outline-primary btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module Ventes -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-success text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-cash-register"></i>
+                                    </div>
+                                    <h5 class="card-title">Ventes</h5>
+                                    <p class="card-text text-muted">Gestion des clients et transactions</p>
+                                    <a href="{% url 'vente_list' %}" class="btn btn-outline-success btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module Produits -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-warning text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <h5 class="card-title">Produits</h5>
+                                    <p class="card-text text-muted">Gestion du catalogue et stocks</p>
+                                    <a href="{% url 'produit_list' %}" class="btn btn-outline-warning btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module Clients -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-info text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <h5 class="card-title">Clients</h5>
+                                    <p class="card-text text-muted">Gestion de la clientèle</p>
+                                    <a href="{% url 'client_list' %}" class="btn btn-outline-info btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module Fournisseurs -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-secondary text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <h5 class="card-title">Fournisseurs</h5>
+                                    <p class="card-text text-muted">Gestion des partenaires</p>
+                                    <a href="{% url 'fournisseur_list' %}" class="btn btn-outline-secondary btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module Employés -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-dark text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h5 class="card-title">Employés</h5>
+                                    <p class="card-text text-muted">Gestion du personnel</p>
+                                    <a href="{% url 'employe_list' %}" class="btn btn-outline-dark btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module Congés -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-danger text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </div>
+                                    <h5 class="card-title">Congés</h5>
+                                    <p class="card-text text-muted">Gestion des absences</p>
+                                    <a href="{% url 'conge_list' %}" class="btn btn-outline-danger btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module Catégories -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card card-hover h-100">
+                                <div class="card-body text-center">
+                                    <div class="icon-shape bg-gradient-primary text-white rounded-circle mb-3 mx-auto">
+                                        <i class="fas fa-tags"></i>
+                                    </div>
+                                    <h5 class="card-title">Catégories</h5>
+                                    <p class="card-text text-muted">Organisation des produits</p>
+                                    <a href="{% url 'categorie_list' %}" class="btn btn-outline-primary btn-sm">
+                                        Accéder <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertes importantes -->
+    {% if produits_stock_faible > 0 or conges_attente_count > 0 %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-left-warning shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Alertes importantes
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% if produits_stock_faible > 0 %}
+                        <div class="col-md-6">
+                            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                                <i class="fas fa-box me-2"></i>
+                                <div>
+                                    <strong>{{ produits_stock_faible }} produit(s)</strong> avec stock faible
+                                    <a href="{% url 'produit_list' %}?stock=low" class="alert-link">Voir la liste</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if conges_attente_count > 0 %}
+                        <div class="col-md-6">
+                            <div class="alert alert-info d-flex align-items-center" role="alert">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                <div>
+                                    <strong>{{ conges_attente_count }} demande(s) de congé</strong> en attente
+                                    <a href="{% url 'conge_list' %}" class="alert-link">Voir les demandes</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .card-hover {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        border: 1px solid #e3e6f0;
+    }
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    .icon-shape {
+        width: 60px;
+        height: 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    .border-left-primary {
+        border-left: 0.25rem solid #4e73df !important;
+    }
+    .border-left-success {
+        border-left: 0.25rem solid #1cc88a !important;
+    }
+    .border-left-info {
+        border-left: 0.25rem solid #36b9cc !important;
+    }
+    .border-left-warning {
+        border-left: 0.25rem solid #f6c23e !important;
+    }
+    .border-left-danger {
+        border-left: 0.25rem solid #e74a3b !important;
+    }
+    .border-left-secondary {
+        border-left: 0.25rem solid #858796 !important;
+    }
+    .border-left-dark {
+        border-left: 0.25rem solid #5a5c69 !important;
+    }
+</style>
+{% endblock %}

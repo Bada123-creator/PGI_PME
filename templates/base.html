@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PGI PME{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .main-content {
+            min-height: 100vh;
+            background-color: #f5f7f9;
+        }
+        .nav-link {
+            color: #495057;
+            padding: 10px 15px;
+            margin: 2px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            background-color: #e9ecef;
+            color: #0d6efd;
+        }
+        .card {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            margin-bottom: 1rem;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .badge-sm {
+            font-size: 0.75em;
+            padding: 0.25em 0.5em;
+        }
+        .table th {
+            border-top: none;
+            font-weight: 600;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 sidebar d-md-block bg-light">
+                <div class="position-sticky pt-3">
+                    <!-- Logo/Brand -->
+                    <div class="text-center mb-4 p-3 border-bottom">
+                        <h5 class="text-primary mb-1">
+                            <i class="fas fa-building me-2"></i>
+                            PGI PME
+                        </h5>
+                        <small class="text-muted">Gestion Intégrée</small>
+                    </div>
+
+                    <!-- Navigation -->
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">
+                                <i class="fas fa-home me-2"></i>Accueil
+                            </a>
+                        </li>
+                        
+                        <!-- Section Ventes et Achats -->
+                        <li class="nav-item mt-3">
+                            <small class="text-uppercase text-muted ps-3">Commercial</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'achats' in request.path %}active{% endif %}" href="{% url 'achat_list' %}">
+                                <i class="fas fa-shopping-cart me-2"></i>Achats
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'ventes' in request.path %}active{% endif %}" href="{% url 'vente_list' %}">
+                                <i class="fas fa-cash-register me-2"></i>Ventes
+                            </a>
+                        </li>
+                        
+                        <!-- Section Catalogue -->
+                        <li class="nav-item mt-3">
+                            <small class="text-uppercase text-muted ps-3">Catalogue</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'produits' in request.path %}active{% endif %}" href="{% url 'produit_list' %}">
+                                <i class="fas fa-box me-2"></i>Produits
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'categories' in request.path %}active{% endif %}" href="{% url 'categorie_list' %}">
+                                <i class="fas fa-tags me-2"></i>Catégories
+                            </a>
+                        </li>
+                        
+                        <!-- Section Relations -->
+                        <li class="nav-item mt-3">
+                            <small class="text-uppercase text-muted ps-3">Relations</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'clients' in request.path %}active{% endif %}" href="{% url 'client_list' %}">
+                                <i class="fas fa-user-tie me-2"></i>Clients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'fournisseurs' in request.path %}active{% endif %}" href="{% url 'fournisseur_list' %}">
+                                <i class="fas fa-truck me-2"></i>Fournisseurs
+                            </a>
+                        </li>
+                        
+                        <!-- Section RH -->
+                        <li class="nav-item mt-3">
+                            <small class="text-uppercase text-muted ps-3">Ressources Humaines</small>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'employes' in request.path %}active{% endif %}" href="{% url 'employe_list' %}">
+                                <i class="fas fa-users me-2"></i>Employés
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'conges' in request.path %}active{% endif %}" href="{% url 'conge_list' %}">
+                                <i class="fas fa-calendar-alt me-2"></i>Congés
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Authentication Section -->
+                    <div class="mt-5 p-3 border-top">
+                        {% if user.is_authenticated %}
+                            <div class="text-center">
+                                <small class="text-muted d-block">Connecté en tant que</small>
+                                <p class="mb-1 fw-bold text-primary">{{ user.username }}</p>
+                                <div class="mt-2">
+                                    <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm w-100">
+                                        <i class="fas fa-sign-out-alt me-1"></i>Déconnexion
+                                    </a>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="text-center">
+                                <a href="{% url 'login' %}" class="btn btn-primary btn-sm w-100 mb-2">
+                                    <i class="fas fa-sign-in-alt me-1"></i>Connexion
+                                </a>
+                                <a href="{% url 'signup' %}" class="btn btn-outline-primary btn-sm w-100">
+                                    <i class="fas fa-user-plus me-1"></i>Inscription
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Top Navigation -->
+                <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-4 py-3">
+                    <div class="container-fluid">
+                        <div class="navbar-nav">
+                            <span class="navbar-text text-muted">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                {% block breadcrumb %}Accueil{% endblock %}
+                            </span>
+                        </div>
+                        
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <span class="navbar-text">
+                                        <i class="fas fa-clock me-1 text-primary"></i>
+                                        <span id="current-time" class="fw-bold"></span>
+                                    </span>
+                                </li>
+                                <li class="nav-item ms-3">
+                                    <span class="navbar-text">
+                                        <i class="fas fa-calendar me-1 text-primary"></i>
+                                        <span id="current-date" class="fw-bold"></span>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Messages -->
+                {% if messages %}
+                <div class="container-fluid mb-4">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Page Content -->
+                {% block content %}
+                <!-- Le contenu spécifique à chaque page viendra ici -->
+                {% endblock %}
+
+                <!-- Footer -->
+                <footer class="mt-5 pt-4 border-top">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-building me-1"></i>
+                                PGI PME - Système de Gestion Intégré
+                            </p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <p class="text-muted mb-0">
+                                &copy; 2025 Tous droits réservés
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Mise à jour de l'heure et date actuelles
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Format de l'heure
+            const timeString = now.toLocaleTimeString('fr-FR', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            // Format de la date
+            const dateString = now.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            document.getElementById('current-time').textContent = timeString;
+            document.getElementById('current-date').textContent = dateString;
+        }
+        
+        // Mettre à jour l'heure toutes les secondes
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); // Appel initial
+
+        // Activer les tooltips Bootstrap
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+
+        // Auto-dismiss alerts after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                var alerts = document.querySelectorAll('.alert');
+                alerts.forEach(function(alert) {
+                    var bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                });
+            }, 5000);
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de la Commande #{{ object.id }}{% endblock %}
+{% block header_title %}Commande #{{ object.id }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Lignes de commande</h5>
+            </div>
+            <div class="card-body">
+                {% if object.lignes.all %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Quantité</th>
+                                <th>Prix unitaire</th>
+                                <th>Sous-total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ligne in object.lignes.all %}
+                            <tr>
+                                <td>{{ ligne.produit.nom }}</td>
+                                <td>{{ ligne.quantite }}</td>
+                                <td>{{ ligne.prix_unitaire }} €</td>
+                                <td>{{ ligne.sous_total }} €</td>
+                                <td>
+                                    <a href="{% url 'supprimer_ligne_commande' ligne.id %}" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                <td colspan="2"><strong>{{ object.total }} €</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucune ligne de commande</p>
+                {% endif %}
+
+                <!-- Formulaire pour ajouter une ligne -->
+                <div class="mt-4">
+                    <h6>Ajouter une ligne</h6>
+                    <form method="post" action="{% url 'ajouter_ligne_commande' object.id %}">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-5">
+                                {{ ligne_commande_form.produit }}
+                            </div>
+                            <div class="col-md-3">
+                                {{ ligne_commande_form.quantite }}
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary">Ajouter</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Informations</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Client:</strong> {{ object.client.nom }}</p>
+                <p><strong>Date:</strong> {{ object.date_commande|date:"d/m/Y H:i" }}</p>
+                <p><strong>Statut:</strong> {{ object.get_statut_display }}</p>
+                <p><strong>Total:</strong> {{ object.total }} €</p>
+                
+                <div class="d-grid gap-2 mt-3">
+                    {% if object.statut == 'BROUILLON' %}
+                    <a href="{% url 'confirmer_commande' object.id %}" class="btn btn-success">
+                        Confirmer la commande
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'commande_update' object.id %}" class="btn btn-outline-primary">
+                        Modifier
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Tableau de Bord{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h1>{{ total_clients }}</h1>
+                <p>Clients</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h1>{{ total_produits }}</h1>
+                <p>Produits</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h1>{{ total_commandes }}</h1>
+                <p>Commandes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h1>{{ chiffre_affaires }} €</h1>
+                <p>Chiffre d'affaires</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Commandes par statut</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    {% for statut in commandes_par_statut %}
+                    <tr>
+                        <td>{{ statut.get_statut_display }}</td>
+                        <td class="text-end">{{ statut.count }} commandes</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Système Opérationnel</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>PGI PME fonctionne correctement !</strong>
+                </div>
+                <p>Votre système de gestion est maintenant opérationnel.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

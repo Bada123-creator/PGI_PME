@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gestion des Clients{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header pb-0">
+                    <div class="d-flex align-items-center">
+                        <h4>Gestion des Clients</h4>
+                        <a href="{% url 'client_create' %}" class="btn btn-primary btn-sm ms-auto">
+                            <i class="fas fa-plus me-1"></i> Nouveau Client
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body px-0 pt-0 pb-2">
+                    <!-- Barre de recherche -->
+                    <div class="row mx-4 mt-3">
+                        <div class="col-md-8">
+                            <form method="get" class="d-flex">
+                                <input type="text" name="q" class="form-control me-2" placeholder="Rechercher un client..." value="{{ request.GET.q }}">
+                                <button type="submit" class="btn btn-outline-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </form>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-select" name="type" onchange="this.form.submit()">
+                                <option value="">Tous les types</option>
+                                <option value="particulier" {% if request.GET.type == 'particulier' %}selected{% endif %}>Particulier</option>
+                                <option value="entreprise" {% if request.GET.type == 'entreprise' %}selected{% endif %}>Entreprise</option>
+                                <option value="revendeur" {% if request.GET.type == 'revendeur' %}selected{% endif %}>Revendeur</option>
+                                <option value="administration" {% if request.GET.type == 'administration' %}selected{% endif %}>Administration</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tableau des clients -->
+                    <div class="table-responsive">
+                        <table class="table table-hover align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Client</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Contact</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Email</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Téléphone</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Type</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Statut</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for client in clients %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex px-2 py-1">
+                                            <div>
+                                                <img src="{% static 'img/team-2.jpg' %}" class="avatar avatar-sm me-3" alt="client">
+                                            </div>
+                                            <div class="d-flex flex-column justify-content-center">
+                                                <h6 class="mb-0 text-sm">{{ client.nom }}</h6>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold">{{ client.contact }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold">{{ client.email }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold">{{ client.telephone }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold">{{ client.get_type_client_display }}</span>
+                                    </td>
+                                    <td>
+                                        {% if client.actif %}
+                                            <span class="badge badge-sm bg-gradient-success">Actif</span>
+                                        {% else %}
+                                            <span class="badge badge-sm bg-gradient-danger">Inactif</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="align-middle">
+                                        <div class="btn-group" role="group">
+                                            <a href="{% url 'client_update' client.pk %}" class="btn btn-outline-info btn-sm">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="{% url 'client_delete' client.pk %}" class="btn btn-outline-danger btn-sm">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-4">
+                                        <i class="fas fa-user-tie fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted">Aucun client trouvé</p>
+                                        <a href="{% url 'client_create' %}" class="btn btn-primary btn-sm">Ajouter le premier client</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

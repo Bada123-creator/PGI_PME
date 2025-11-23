@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gestion des Employés{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header pb-0">
+                    <div class="d-flex align-items-center">
+                        <h4>Gestion des Employés</h4>
+                        <a href="{% url 'employe_create' %}" class="btn btn-primary btn-sm ms-auto">
+                            <i class="fas fa-plus me-1"></i> Nouvel Employé
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body px-0 pt-0 pb-2">
+                    <!-- Barre de recherche -->
+                    <div class="row mx-4 mt-3">
+                        <div class="col-md-8">
+                            <form method="get" class="d-flex">
+                                <input type="text" name="q" class="form-control me-2" placeholder="Rechercher un employé..." value="{{ request.GET.q }}">
+                                <button type="submit" class="btn btn-outline-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tableau des employés -->
+                    <div class="table-responsive">
+                        <table class="table table-hover align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Employé</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Poste</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Email</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Date d'embauche</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Statut</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for employe in employes %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex px-2 py-1">
+                                            <div>
+                                                <img src="{% static 'img/team-2.jpg' %}" class="avatar avatar-sm me-3" alt="avatar">
+                                            </div>
+                                            <div class="d-flex flex-column justify-content-center">
+                                                <h6 class="mb-0 text-sm">{{ employe.nom_complet }}</h6>
+                                                <p class="text-xs text-secondary mb-0">{{ employe.telephone }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold">{{ employe.get_poste_display }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold">{{ employe.email }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold">{{ employe.date_embauche|date:"d/m/Y" }}</span>
+                                    </td>
+                                    <td>
+                                        {% if employe.statut == 'actif' %}
+                                            <span class="badge badge-sm bg-gradient-success">Actif</span>
+                                        {% elif employe.statut == 'inactif' %}
+                                            <span class="badge badge-sm bg-gradient-danger">Inactif</span>
+                                        {% elif employe.statut == 'congé' %}
+                                            <span class="badge badge-sm bg-gradient-warning">En congé</span>
+                                        {% elif employe.statut == 'maladie' %}
+                                            <span class="badge badge-sm bg-gradient-info">Maladie</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="align-middle">
+                                        <div class="btn-group" role="group">
+                                            <a href="{% url 'employe_update' employe.pk %}" class="btn btn-outline-info btn-sm" data-bs-toggle="tooltip" title="Modifier">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="{% url 'employe_delete' employe.pk %}" class="btn btn-outline-danger btn-sm" data-bs-toggle="tooltip" title="Supprimer">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+                                        <i class="fas fa-users fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted">Aucun employé trouvé</p>
+                                        <a href="{% url 'employe_create' %}" class="btn btn-primary btn-sm">Ajouter le premier employé</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

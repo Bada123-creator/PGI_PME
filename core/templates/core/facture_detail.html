@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Facture {{ facture.numero }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Facture {{ facture.numero }}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <strong>Client:</strong> {{ facture.nom_client }}<br>
+                            <strong>Email:</strong> {{ facture.email_client }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Date création:</strong> {{ facture.date_creation }}<br>
+                            <strong>Échéance:</strong> {{ facture.date_echeance }}
+                        </div>
+                    </div>
+
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <strong>Description:</strong><br>
+                            {{ facture.description }}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td><strong>Montant HT:</strong></td>
+                                    <td>{{ facture.montant_ht }} €</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TVA:</strong></td>
+                                    <td>{{ facture.tva }} €</td>
+                                </tr>
+                                <tr class="table-primary">
+                                    <td><strong>Total TTC:</strong></td>
+                                    <td><strong>{{ facture.montant_ttc }} €</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6 text-center">
+                            <div class="mb-3">
+                                <strong>Statut:</strong><br>
+                                {% if facture.statut == 'brouillon' %}
+                                    <span class="badge bg-warning fs-6">Brouillon</span>
+                                {% elif facture.statut == 'envoyee' %}
+                                    <span class="badge bg-info fs-6">Envoyée</span>
+                                {% else %}
+                                    <span class="badge bg-success fs-6">Réglée</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{% url 'facture_list' %}" class="btn btn-secondary">Retour à la liste</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

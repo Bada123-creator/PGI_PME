@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de Bord{% endblock %}
+{% block header_title %}Tableau de Bord{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Cartes de statistiques -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2 stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Clients
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ total_clients }}
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2 stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Produits
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ total_produits }}
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-box fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2 stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Commandes
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ total_commandes }}
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2 stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Chiffre d'Affaires
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ chiffre_affaires|floatformat:2 }} €
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-euro-sign fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Commandes récentes -->
+    <div class="col-xl-8 col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Commandes Récentes</h6>
+                <a href="{% url 'commande_list' %}" class="btn btn-sm btn-primary">Voir tout</a>
+            </div>
+            <div class="card-body">
+                {% if commandes_recentes %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>N° Commande</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for commande in commandes_recentes %}
+                            <tr>
+                                <td><strong>#{{ commande.id }}</strong></td>
+                                <td>{{ commande.client.nom }}</td>
+                                <td>{{ commande.date_commande|date:"d/m/Y H:i" }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if commande.statut == 'LIVREE' %}bg-success
+                                        {% elif commande.statut == 'ANNULEE' %}bg-danger
+                                        {% elif commande.statut == 'EN_ATTENTE' %}bg-warning
+                                        {% elif commande.statut == 'BROUILLON' %}bg-secondary
+                                        {% else %}bg-info{% endif %}">
+                                        {{ commande.get_statut_display }}
+                                    </span>
+                                </td>
+                                <td><strong>{{ commande.total|default:0|floatformat:2 }} €</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">Aucune commande récente</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertes et informations -->
+    <div class="col-xl-4 col-lg-5">
+        <!-- Alertes Stock -->
+        <div class="card shadow mb-4 border-left-warning">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-warning">
+                    <i class="fas fa-exclamation-triangle me-1"></i>Alertes Stock
+                </h6>
+            </div>
+            <div class="card-body">
+                {% for produit in produits_alerte %}
+                <div class="alert alert-warning d-flex align-items-center mb-2 p-2">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <div class="flex-grow-1">
+                        <strong class="d-block">{{ produit.nom }}</strong>
+                        <small class="text-muted">Stock: {{ produit.stock }}</small>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center text-muted">Aucune alerte de stock</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Actions rapides -->
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Actions Rapides</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'client_create' %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-user-plus me-1"></i>Nouveau Client
+                    </a>
+                    <a href="{% url 'fournisseur_create' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-truck me-1"></i>Nouveau Fournisseur
+                    </a>
+                    <a href="{% url 'produit_create' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-box me-1"></i>Nouveau Produit
+                    </a>
+                    <a href="{% url 'commande_create' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-shopping-cart me-1"></i>Nouvelle Commande
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
